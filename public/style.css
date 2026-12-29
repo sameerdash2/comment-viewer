@@ -357,6 +357,11 @@ img.thumbnail {
   width: 100%;
   margin-bottom: 5px;
 }
+img.commentMedia {
+  margin: 8px 0;
+  max-height: 128px;
+  max-width: 100%;
+}
 #submitAll {
   width: 100%;
 }

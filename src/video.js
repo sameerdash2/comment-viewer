@@ -502,7 +502,8 @@ class Video {
                     likeCount: commentThread.likeCount,
                     publishedAt: commentThread.publishedAt,
                     updatedAt: commentThread.updatedAt,
-                    totalReplyCount: commentThread.totalReplyCount
+                    totalReplyCount: commentThread.totalReplyCount,
+                    imageUrl: commentThread.imageUrl
                 });
             }
 

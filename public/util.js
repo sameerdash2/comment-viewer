@@ -91,6 +91,7 @@ export function formatComment(item, number, options, uploaderId, videoId, reply 
     let numSegment = "";
     let opSegment = "";
     let pfpSegment = "";
+    let mediaSegment = "";
 
     const totalReplyCount = Number(item.totalReplyCount);
     const likeCount = Number(item.likeCount);
@@ -134,8 +135,12 @@ export function formatComment(item, number, options, uploaderId, videoId, reply 
     if (options.showImg) {
         pfpSegment +=
             `<a class="channelPfpLink" href="${channelUrl}">
-                <img class="pfp" src="${item.authorProfileImageUrl}">
+                <img class="pfp" alt="${item.authorDisplayName}" src="${item.authorProfileImageUrl}">
             </a>`;
+
+        if (item.imageUrl !== null) {
+            mediaSegment += `<img class="commentMedia gray" alt="Image attachment" src="${item.imageUrl}">`;
+        }
     }
 
     content +=
@@ -150,6 +155,7 @@ export function formatComment(item, number, options, uploaderId, videoId, reply 
                 ${numSegment}
             </div>
             <div class="commentText" dir="auto">${item.snippet || item.textDisplay}</div>
+            ${mediaSegment}
             ${likeSegment}${replySegment}
         </div>`;
 

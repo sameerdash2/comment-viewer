@@ -14,7 +14,8 @@ function convertComment(object, isReply = false) {
         likeCount: comment.snippet.likeCount,
         publishedAt: new Date(comment.snippet.publishedAt).getTime(),
         updatedAt: new Date(comment.snippet.updatedAt).getTime(),
-        totalReplyCount: replyCount
+        totalReplyCount: replyCount,
+        imageUrl: comment.snippet.imageUrl ?? null,
     });
 }
 

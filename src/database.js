@@ -24,7 +24,7 @@ class Database {
             ' commentCount INT, retrievedAt BIGINT, lastUpdated BIGINT, inProgress BOOL, nextPageToken TEXT)').run();
         this._db.prepare('CREATE TABLE IF NOT EXISTS comments(id TINYTEXT PRIMARY KEY, textDisplay TEXT, authorDisplayName TEXT,' +
             ' authorProfileImageUrl TINYTEXT, authorChannelId TINYTEXT, likeCount INT, publishedAt BIGINT, updatedAt BIGINT,' +
-            ' totalReplyCount SMALLINT, videoId TINYTEXT, FOREIGN KEY(videoId) REFERENCES videos(id) ON DELETE CASCADE)').run();
+            ' totalReplyCount SMALLINT, imageUrl TINYTEXT, videoId TINYTEXT, FOREIGN KEY(videoId) REFERENCES videos(id) ON DELETE CASCADE)').run();
 
         this._db.prepare('CREATE INDEX IF NOT EXISTS comment_index ON comments(videoId, publishedAt, likeCount)').run();
 
@@ -145,12 +145,13 @@ class Database {
         for (let i = 0; i < comments.length; i++) { 
             insert.push(comments[i].id, comments[i].textDisplay, comments[i].authorDisplayName,
                 comments[i].authorProfileImageUrl, comments[i].authorChannelId, comments[i].likeCount,
-                comments[i].publishedAt, comments[i].updatedAt, comments[i].totalReplyCount, videoId);
+                comments[i].publishedAt, comments[i].updatedAt, comments[i].totalReplyCount,
+                comments[i].imageUrl, videoId);
         }
-        const placeholders = comments.map(() => `(?,?,?,?,?,?,?,?,?,?)`).join(',');
+        const placeholders = comments.map(() => `(?,?,?,?,?,?,?,?,?,?,?)`).join(',');
 
         const statement = this._db.prepare(`INSERT OR REPLACE INTO comments(id, textDisplay, authorDisplayName, authorProfileImageUrl,` +
-            ` authorChannelId, likeCount, publishedAt, updatedAt, totalReplyCount, videoId) VALUES ${placeholders}`);
+            ` authorChannelId, likeCount, publishedAt, updatedAt, totalReplyCount, imageUrl, videoId) VALUES ${placeholders}`);
         statement.run(insert);
 
         this._db.prepare('UPDATE videos SET commentCount = ?, lastUpdated = ?, nextPageToken = ? WHERE id = ?')
